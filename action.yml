@@ -1,0 +1,31 @@
+name: "Smart PR Reviewer (PoC stub of upstream mopemope/pr-ai-review-bot)"
+description:
+  "STUB action.yml used only to validate the upstream self-checkout CWE-94. Mirrors the
+  upstream's runs.using/main shape so the workflow's `uses: ./` invocation behaves
+  identically (the bug is in the checkout->uses: ./ chain, not in dist/index.js)."
+
+inputs:
+  debug:
+    required: false
+    default: "false"
+  summary_model:
+    required: true
+    default: |
+      stub-summary-model
+  model:
+    required: true
+    default: |
+      stub-model
+  base_url:
+    required: false
+    default: ""
+  use_file_content:
+    required: false
+    default: "false"
+  language:
+    required: false
+    default: en-US
+
+runs:
+  using: node20
+  main: dist/index.js
